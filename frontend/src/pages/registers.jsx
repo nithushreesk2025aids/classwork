@@ -13,20 +13,23 @@ function Register() {
         console.log(data)
         try{
             const response = await API.post("api/users/register", data)
-            console.log(response)
+            
             if(response.data.success===true){
                 alert("Registration successful")
-                navigate("/login")
+                navigate("/login", {state :data})
+            }else {
+                console.log(data)
             }
         }
         catch(error){
-            console.log(error)
+            console.log(error.response.data)
         }
 
     }
     return(
         <>
             <form onSubmit={handleSubmit(onSubmit)}>
+              <h2>Register</h2>
             <input type="text" placeholder="Enter your name:" {...register("name")}/>
             <p>{errors.name?.message}</p>
             <input type="email" placeholder="Enter your email:" {...register("email")}/>
