@@ -28,8 +28,8 @@ function Register() {
     }
     return(
         <>
-            <form onSubmit={handleSubmit(onSubmit)}>
-              <h2>Register</h2>
+            <form className="register" onSubmit={handleSubmit(onSubmit)}>
+            <h2>Register</h2>
             <input type="text" placeholder="Enter your name:" {...register("name")}/>
             <p>{errors.name?.message}</p>
             <input type="email" placeholder="Enter your email:" {...register("email")}/>

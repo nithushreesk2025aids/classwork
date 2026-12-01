@@ -1,64 +1,40 @@
-body {
-    margin: 0;
-    background-color: lightgray;
-    font-family: Arial, sans-serif;
-}
-
-#root {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-form {
-    background-color: lightpink;
-    padding: 25px;
+.login, .register {
     width: 300px;
+    margin: 100px auto;
+    padding: 25px;
+    background-color: lightpink;
     border-radius: 8px;
     text-align: center;
 }
 
-h2 {
+.login h2, .register h2 {
     color: purple;
     font-size: 24px;
     font-weight: bold;
-    text-align: center;
     margin-bottom: 20px;
 }
 
-input {
+.login input, .register input {
     width: 100%;
     padding: 10px;
     margin-bottom: 15px;
-    box-sizing: border-box;
     background-color: white;
     color: black;
     border: 1px solid gray;
-    border-radius: 4px;
+    border-radius: 5px;
+    box-sizing: border-box;
 }
 
-button {
+.login button, .register button {
     width: 100%;
     padding: 10px;
     background-color: purple;
     color: white;
-    border: none;
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
 }
 
-form p {
+.register p {
     color: red;
     font-size: 12px;
-}
-
-form:has(input[name="username"])::before {
-    content: "Login";
-    display: block;
-    color: purple;
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 20px;
 }

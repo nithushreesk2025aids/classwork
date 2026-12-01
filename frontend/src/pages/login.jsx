@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import API from "../components/api"
 import "../App.css";
 function Login() {
   // const[email, setEmail] = useState("");
   // const[password, setPassword] = useState("");
   const location = useLocation();
   const [logindata, setLogindata] = useState({
-    username:" ",
-    password:" "
-  })
+    email: "",
+    password: ""
+})
   const navigate = useNavigate();
   function handlechange(e){
     e.preventDefault();
@@ -17,20 +18,21 @@ function Login() {
       [e.target.name]:e.target.value
   })
   }
-  const formsubmit = (e) => {
-    const registerdata = location.state
+  const formsubmit = async(e) => {
     e.preventDefault();
-    console.log("Login data", logindata)
-    console.log("Register data", registerdata)
-    if(logindata.username === registerdata.name && logindata.password === registerdata.password){
-      console.log("if success")
-      navigate("/dashboard", {
-        state: logindata
-      })
-    }else{
-      console.log("Invalid crendentials")
+   //const registerdata = location.state
+    try{
+      const response=await API.post("/api/users/login",logindata)
+      if(response.data.success===true){
+      alert("Login successful");
+      navigate("/dashboard",{state:response.data.message})
+      }
+    }
+    catch(error){
+      console.log(error.response?.data);
     }
   }
+    
   return (
     <>
     {/* <input type="email" placeholder="Enter your email" required value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -38,8 +40,9 @@ function Login() {
     <button type="submit" onClick={ console.log({ email, password })}>Submit</button>
     <button type="submit" onClick={() => print()}>Submit</button>
     */}
-    <form onSubmit={formsubmit}>
-      <input type="text" placeholder="Enter your username" required name="username" onChange={handlechange} />
+    <form className="login" onSubmit={formsubmit}>
+    <h2>Login</h2>
+      <input type="email" placeholder="Enter your email" required name="email" onChange={handlechange} />
       <input type="password" placeholder="Enter your password" required name="password" onChange={handlechange} />
       <button type="submit">Submit</button> 
     </form>
