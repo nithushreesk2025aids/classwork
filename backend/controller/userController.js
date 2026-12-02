@@ -10,7 +10,7 @@ const loginUser = async(req,res) =>{
         if(!user) {
             return res.status(400).json({
                 success:false,
-                message:"No email Exist"
+                message:"No user id found"
             });
         }
         const validpassword = await bcrypt.compare(
@@ -23,7 +23,8 @@ const loginUser = async(req,res) =>{
             })
         }
         const token = jwt.sign({
-            id: user._id
+            id: user._id,
+            role: "user"
         },
         process.env.JWT_SECRET,{
             expiresIn: process.env.JWT_EXPIRES
@@ -34,17 +35,19 @@ const loginUser = async(req,res) =>{
             message:"Login Successfull",
             token :token,
             user:({
-                
+                id: user._id,
                 name:user.name,
                 email:user.email,
                 age:user.age,
-                password:user.password,
                 
             })
         })
 
     }catch(error){
-        console.log(response.data.user)
+        res.status(500).json({
+            success:false,
+            message:error
+        })
     }
  }
 const registerUser = async(req, res) => {
@@ -61,7 +64,8 @@ const registerUser = async(req, res) => {
         if(existinguser){
             return res.status(409).json({
                 success : false,
-                message : "User already exist"
+                message : "User already exist",
+                data: email
             })
         }
         const data = new User({
@@ -78,22 +82,22 @@ const registerUser = async(req, res) => {
         })
 
     }catch(error){
-        if(error.message==="validate error"){
+        if(error.message==="validationerror"){
             res.status(400).json({
                 success:false,
-                message:"validation error"
+                message:error.message
             })
         }
         if(error.code===11000) {
             res.status(409).json({
                 success:false,
-                message:"email exists"
+                message:"email already exists"
             })
         }
         res.status(500).json({
             success: false,
             message: "Registration failed",
-            data: error
+            data: error.message
         })
     }
 }

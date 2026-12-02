@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import API from "../components/api"
+import API from "../components/api";
 import "../App.css";
 function Login() {
   // const[email, setEmail] = useState("");
   // const[password, setPassword] = useState("");
   const location = useLocation();
   const [logindata, setLogindata] = useState({
-    email: "",
-    password: ""
-})
+    email:"",
+    password:""
+  })
   const navigate = useNavigate();
   function handlechange(e){
     e.preventDefault();
@@ -19,20 +19,20 @@ function Login() {
   })
   }
   const formsubmit = async(e) => {
+    //const registerdata = location.state
     e.preventDefault();
-   //const registerdata = location.state
     try{
-      const response=await API.post("/api/users/login",logindata)
+      const response = await API.post("api/users/login", logindata) 
       if(response.data.success===true){
-      alert("Login successful");
-      navigate("/dashboard",{state:response.data.user})
+        localStorage.setItem("token", response.data.token)
+        alert("Login successful");
+        navigate("/dashboard", {state: response.data.user})}
+      }catch(error){
+        console.log(error.response.data)
       }
     }
-    catch(error){
-      console.log(error.response?.data);
-    }
-  }
     
+  
   return (
     <>
     {/* <input type="email" placeholder="Enter your email" required value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -40,8 +40,8 @@ function Login() {
     <button type="submit" onClick={ console.log({ email, password })}>Submit</button>
     <button type="submit" onClick={() => print()}>Submit</button>
     */}
-    <form className="login" onSubmit={formsubmit}>
-    <h2>Login</h2>
+    <form onSubmit={formsubmit}>
+      <h2>Login</h2>
       <input type="email" placeholder="Enter your email" required name="email" onChange={handlechange} />
       <input type="password" placeholder="Enter your password" required name="password" onChange={handlechange} />
       <button type="submit">Submit</button> 
@@ -49,4 +49,4 @@ function Login() {
     </>
     );
 }
-export default Login
+export default Login;

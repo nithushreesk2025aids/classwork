@@ -6,7 +6,12 @@ function Admindashboard() {
     useEffect(()=>{
         const getdata = async()=>{
         try{
-            const response = await API.get("/api/users/getusers")
+           const token = localStorage.getItem("token")
+            const response = await API.get("/api/users/getusers", {
+                headers: {
+                Authorization: `Bearer ${token}`
+            }
+})
             if(response.data.success === true){
                 setUserdata(response.data.data)
             } else{
@@ -25,11 +30,13 @@ function Admindashboard() {
             <h1>Dashboard</h1>
             <table>
                 <thead>
+                    <tr>
                     <th>S.no</th>
                     <th>user id</th>
                     <th>name</th>
                     <th>email</th>
                     <th>age </th>
+                    </tr>
                 </thead>
                 <tbody>
                     {userdata.map((user, index)=>(
