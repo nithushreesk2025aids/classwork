@@ -2,13 +2,13 @@ form {
     width: 300px;
     margin: 100px auto;
     padding: 25px;
-    background-color: lightpink;
+    background-color: rgb(246, 162, 236);
     border-radius: 8px;
     text-align: center;
 }
 
 form h2 {
-    color: purple;
+    color: rgb(7, 0, 5);
     font-size: 24px;
     font-weight: bold;
     margin-bottom: 20px;
@@ -19,7 +19,7 @@ form input {
     padding: 10px;
     margin-bottom: 15px;
     background-color: white;
-    color: black;
+    color: rgb(31, 2, 2);
     border: 1px solid gray;
     border-radius: 5px;
     box-sizing: border-box;
@@ -28,7 +28,7 @@ form input {
 form button {
     width: 100%;
     padding: 10px;
-    background-color: purple;
+    background-color: rgb(204, 51, 204);
     color: white;
     border-radius: 5px;
     cursor: pointer;
