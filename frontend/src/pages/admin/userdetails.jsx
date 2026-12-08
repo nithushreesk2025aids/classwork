@@ -4,7 +4,6 @@ import { useState } from "react";
 
 function Details() {
   const [userdata, setUserdata] = useState([]);
-
   useEffect(() => {
     const getdata = async () => {
       try {
