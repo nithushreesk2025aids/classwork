@@ -13,7 +13,7 @@ const app = express()
 
 const allowedorigins = [
     "http://localhost:5173",
-    "classwork-delta.vercel.app"
+    "https://classwork-delta.vercel.app"
 ]
 const corsOptions = {
     origin : function(origin, callback){
