@@ -49,8 +49,8 @@ const updateuserprofile = async(req,res,next) => {
             })
         }
         if(name!==undefined) update.name=name;
-        if(email!==undefined) update.name=name;
-        if(age!==undefined) update.name=name;
+        if(email!==undefined) update.email=email;
+        if(age!==undefined) update.age=age;
         if(Object.keys(update).length===0){
             return res.status(400).json({
                  success:true,
