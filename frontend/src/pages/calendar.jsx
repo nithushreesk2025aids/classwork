@@ -1,6 +1,6 @@
 function Calendar() {
     return (
-        <div>Calendars</div>
+        <div>Calendars..</div>
       );
 }
 
