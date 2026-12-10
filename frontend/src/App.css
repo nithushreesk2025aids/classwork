@@ -1,40 +1,300 @@
-form {
-    width: 300px;
-    margin: 100px auto;
-    padding: 25px;
-    background-color: rgb(246, 162, 236);
-    border-radius: 8px;
-    text-align: center;
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #9ce0e9;
 }
 
-form h2 {
-    color: rgb(7, 0, 5);
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 20px;
+.login-form {
+  width: 300px;
+  padding: 35px;
+  background-color: rgb(242, 181, 181);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 5px 20px #D8CCEE;
+}
+
+.login-form h2 {
+  color: #8064A2;
+}
+
+.login-form p {
+  color: #A99ABF;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 8px;
+  background-color: #e78fc6;
+  box-sizing: border-box;
+}
+
+.login-form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #a0e2ed;
+  color: rgb(250, 176, 225);
+  cursor: pointer;
+}
+
+.login-form p {
+  margin: 8px 0;
+}
+
+.login-form p:not(:first-of-type) {
+  color: #cdfc8d;
+  font-size: 13px;
+}
+form {
+  width: 300px;
+  padding: 35px;
+  background-color: rgb(238, 178, 230);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 5px 20px #D8CCEE;
+  margin: auto;
 }
 
 form input {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
-    background-color: white;
-    color: rgb(31, 2, 2);
-    border: 1px solid gray;
-    border-radius: 5px;
-    box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 8px;
+  background-color: #e78fc6;
+  box-sizing: border-box;
 }
 
 form button {
-    width: 100%;
-    padding: 10px;
-    background-color: rgb(204, 51, 204);
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f32dcf;
+  color: rgb(204, 240, 146);
+  cursor: pointer;
 }
 
 form p {
-    color: red;
-    font-size: 12px;
+  margin: 8px 0;
+  color: #cdfc8d;
+  font-size: 13px;
+}
+
+/* Task Page Design */
+
+.task-page {
+  min-height: 100vh;
+  padding: 30px 15px;
+  background-color: #f2f4f8;
+  font-family: Arial, sans-serif;
+}
+
+.task-page h1 {
+  text-align: center;
+  color: #eee1e1;
+  margin-bottom: 25px;
+}
+
+.task-page h2 {
+  text-align: center;
+  color: #dcc9c9;
+}
+
+.task-page form {
+  width: 350px;
+  max-width: 90%;
+  margin: 20px auto 35px;
+  padding: 25px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px lightgray;
+}
+
+.task-page input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.task-page form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background-color: #e990eb;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.task-page .task {
+  width: 80%;
+  max-width: 600px;
+  margin: 15px auto;
+  padding: 18px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px lightgray;
+}
+
+.task-page .task h3 {
+  color: #333;
+}
+
+.task-page .task p {
+  color: #555;
+}
+
+.task-page .task button {
+  padding: 9px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 5px;
+  background-color: #6c63ff;
+  color: white;
+  cursor: pointer;
+}
+
+.task-page .task button:hover {
+  background-color: #d848d8;
+}
+
+/* TASK PAGE */
+
+.task-page {
+  min-height: 100vh;
+  padding: 25px;
+  background-color: #f2f4f8;
+  font-family: Arial, sans-serif;
+}
+
+.task-page h2 {
+  text-align: center;
+  color: #333;
+}
+
+/* TASK FORM */
+
+.task-page .task-form {
+  width: 350px;
+  max-width: 90%;
+  padding: 25px;
+  margin: 25px auto;
+  background-color: white;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px lightgray;
+}
+
+.task-page .task-form input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.task-page .task-form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background-color: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* TASK LIST */
+
+.task-list {
+  padding: 10px;
+}
+
+.task-list h3 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.task-card {
+  background-color: white;
+  padding: 18px;
+  margin-bottom: 18px;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px lightgray;
+}
+
+.task-card h4 {
+  color: #222;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.task-card p {
+  color: gray;
+  font-size: 18px;
+}
+
+/* STATUS */
+
+.task-status {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-bottom: 10px;
+  background-color: #ffeadc;
+  color: #a34d20;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* BUTTONS */
+
+.task-buttons button {
+  padding: 12px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background-color: #cf0404;
+}
+
+.complete-btn {
+  background-color: #269b68;
+}
+
+.delete-btn {
+  background-color: #dc4545;
+}
+
+.task-buttons button:hover {
+  opacity: 0.8;
+}
+
+.task-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.task-error {
+  text-align: center;
+  color: red;
 }

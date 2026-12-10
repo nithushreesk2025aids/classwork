@@ -1,3 +1,6 @@
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 const express = require("express")
 const cors = require("cors")
 const connectDB = require("./config/db")
@@ -9,6 +12,7 @@ const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
+const taskRoutes = require("./routes/taskRoutes");
 const app = express()
 
 const allowedorigins = [
@@ -34,6 +38,7 @@ app.use(express.json())
 app.use(limiter)
 app.use("/api/users",userRoutes);
 app.use("/api/auth",authRoutes);
+app.use("/api/tasks", taskRoutes);
 app.use(errormiddleware)
 app.get("/api/get", (req, res) => {
     res.status(200).json({
