@@ -1,257 +1,266 @@
-import { useState, useEffect } from "react";
-import API from "../components/api";
 
-function Tasks() {
+    import { useState, useEffect } from "react";
+    import API from "../components/api";
 
-    const [tasks, setTasks] = useState([]);
+    function Tasks() {
 
-    const [formData, setFormData] = useState({
-        title: "",
-        description: ""
-    });
+        const [tasks, setTasks] = useState([]);
 
-    const [editId, setEditId] = useState(null);
-    const [error, setError] = useState("");
-
-    const token = localStorage.getItem("token");
-
-    const config = {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    };
-
-    // GET TASKS
-    const getTasks = async () => {
-        try {
-            const response = await API.get(
-                "/api/tasks",
-                config
-            );
-
-            setTasks(response.data.data);
-
-        } catch (error) {
-            console.log(error.response?.data);
-            setError("Unable to fetch tasks");
-        }
-    };
-
-    useEffect(() => {
-        getTasks();
-    }, []);
-
-    // HANDLE INPUT
-    const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
+        const [formData, setFormData] = useState({
+            title: "",
+            description: ""
         });
-    };
 
-    // CREATE / UPDATE TASK
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+        const [editId, setEditId] = useState(null);
+        const [error, setError] = useState("");
+        const [deletingId, setDeletingId] = useState(null);
 
-        try {
+        const token = localStorage.getItem("token");
 
-            if (editId) {
-
-                await API.put(
-                    `/api/tasks/${editId}`,
-                    formData,
-                    config
-                );
-
-                setEditId(null);
-
-            } else {
-
-                await API.post(
-                    "/api/tasks",
-                    formData,
-                    config
-                );
-
+        const config = {
+            headers: {
+                Authorization: `Bearer ${token}`
             }
+        };
+
+        // GET TASKS
+        const getTasks = async () => {
+            try {
+                const response = await API.get(
+                    "/api/tasks",
+                    config
+                );
+
+                setTasks(response.data.data);
+
+            } catch (error) {
+                console.log(error.response?.data);
+                setError("Unable to fetch tasks");
+            }
+        };
+
+        useEffect(() => {
+            getTasks();
+        }, []);
+
+        // HANDLE INPUT
+        const handleChange = (e) => {
+            setFormData({
+                ...formData,
+                [e.target.name]: e.target.value
+            });
+        };
+
+        // CREATE / UPDATE TASK
+        const handleSubmit = async (e) => {
+            e.preventDefault();
+
+            try {
+
+                if (editId) {
+
+                    await API.put(
+                        `/api/tasks/${editId}`,
+                        formData,
+                        config
+                    );
+
+                    setEditId(null);
+
+                } else {
+
+                    await API.post(
+                        "/api/tasks",
+                        formData,
+                        config
+                    );
+
+                }
+
+                setFormData({
+                    title: "",
+                    description: ""
+                });
+
+                setError("");
+                getTasks();
+
+            } catch (error) {
+                console.log(error.response?.data);
+                setError("Unable to save task");
+            }
+        };
+
+        // EDIT TASK
+        const handleEdit = (task) => {
+
+            setEditId(task._id);
 
             setFormData({
-                title: "",
-                description: ""
+                title: task.title,
+                description: task.description || ""
             });
 
-            setError("");
-            getTasks();
+        };
 
-        } catch (error) {
-            console.log(error.response?.data);
-            setError("Unable to save task");
-        }
-    };
+        // UPDATE STATUS
+        const handleComplete = async (task) => {
 
-    // EDIT TASK
-    const handleEdit = (task) => {
+            try {
 
-        setEditId(task._id);
+                await API.put(
+                    `/api/tasks/${task._id}`,
+                    {
+                        title: task.title,
+                        description: task.description,
+                        status: "Completed"
+                    },
+                    config
+                );
 
-        setFormData({
-            title: task.title,
-            description: task.description || ""
-        });
+                getTasks();
 
-    };
+            } catch (error) {
+                console.log(error.response?.data);
+                setError("Unable to update task");
+            }
 
-    // UPDATE STATUS
-    const handleComplete = async (task) => {
+        };
 
-        try {
+        // DELETE TASK
+        const handleDelete = async (taskId) => {
 
-            await API.put(
-                `/api/tasks/${task._id}`,
-                {
-                    title: task.title,
-                    description: task.description,
-                    status: "Completed"
-                },
-                config
-            );
+            if (deletingId !== null) return;
 
-            getTasks();
+            try {
 
-        } catch (error) {
-            console.log(error.response?.data);
-            setError("Unable to update task");
-        }
+                setDeletingId(taskId);
 
-    };
+                await API.delete(
+                    `/api/tasks/${taskId}`,
+                    config
+                );
 
-    // DELETE TASK
-    const handleDelete = async (taskId) => {
+                getTasks();
 
-        try {
+            } catch (error) {
+                console.log(error.response?.data);
+                setError("Unable to delete task");
+            } finally {
+                setDeletingId(null);
+            }
 
-            await API.delete(
-                `/api/tasks/${taskId}`,
-                config
-            );
+        };
 
-            getTasks();
+        return (
 
-        } catch (error) {
-            console.log(error.response?.data);
-            setError("Unable to delete task");
-        }
+            <div className="task-page">
 
-    };
+                <h2>My Tasks</h2>
 
-    return (
+                {error && <p className="task-error">{error}</p>}
 
-        <div className="task-page">
+                <form className="task-form" onSubmit={handleSubmit}>
 
-            <h2>My Tasks</h2>
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Enter task title"
+                        value={formData.title}
+                        onChange={handleChange}
+                        required
+                    />
 
-            {error && <p className="task-error">{error}</p>}
+                    <input
+                        type="text"
+                        name="description"
+                        placeholder="Enter description"
+                        value={formData.description}
+                        onChange={handleChange}
+                    />
 
-            <form className="task-form" onSubmit={handleSubmit}>
-
-                <input
-                    type="text"
-                    name="title"
-                    placeholder="Enter task title"
-                    value={formData.title}
-                    onChange={handleChange}
-                    required
-                />
-
-                <input
-                    type="text"
-                    name="description"
-                    placeholder="Enter description"
-                    value={formData.description}
-                    onChange={handleChange}
-                />
-
-                <button type="submit">
-                    {editId ? "Update Task" : "Create Task"}
-                </button>
-
-                {editId && (
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setEditId(null);
-                            setFormData({
-                                title: "",
-                                description: ""
-                            });
-                        }}
-                    >
-                        Cancel
+                    <button type="submit">
+                        {editId ? "Update Task" : "Create Task"}
                     </button>
-                )}
 
-            </form>
+                    {editId && (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setEditId(null);
+                                setFormData({
+                                    title: "",
+                                    description: ""
+                                });
+                            }}
+                        >
+                            Cancel
+                        </button>
+                    )}
 
-            <div className="task-list">
+                </form>
 
-                <h3>My Task List</h3>
+                <div className="task-list">
 
-                {tasks.length === 0 ? (
+                    <h3>My Task List</h3>
 
-                    <p>No tasks available</p>
+                    {tasks.length === 0 ? (
 
-                ) : (
+                        <p>No tasks available</p>
 
-                    tasks.map((task) => (
+                    ) : (
 
-                        <div className="task-card" key={task._id}>
+                        tasks.map((task) => (
 
-                            <h4>{task.title}</h4>
+                            <div className="task-card" key={task._id}>
 
-                            <p>{task.description}</p>
+                                <h4>{task.title}</h4>
 
-                            <span className="task-status">
-                                {task.status}
-                            </span>
+                                <p>{task.description}</p>
 
-                            <div className="task-buttons">
+                                <span className="task-status">
+                                    {task.status}
+                                </span>
 
-                                <button
-                                    className="edit-btn"
-                                    onClick={() => handleEdit(task)}
-                                >
-                                    Edit
-                                </button>
+                                <div className="task-buttons">
 
-                                <button
-                                    className="complete-btn"
-                                    onClick={() => handleComplete(task)}
-                                    disabled={task.status === "Completed"}
-                                >
-                                    Complete
-                                </button>
+                                    <button
+                                        className="edit-btn"
+                                        onClick={() => handleEdit(task)}
+                                    >
+                                        Edit
+                                    </button>
 
-                                <button
-                                    className="delete-btn"
-                                    onClick={() => handleDelete(task._id)}
-                                >
-                                    Delete
-                                </button>
+                                    <button
+                                        className="complete-btn"
+                                        onClick={() => handleComplete(task)}
+                                        disabled={task.status === "Completed"}
+                                    >
+                                        Complete
+                                    </button>
+
+                                    <button
+                                        className="delete-btn"
+                                        onClick={() => handleDelete(task._id)}
+                                        disabled={deletingId !== null}
+                                    >
+                                        {deletingId === task._id ? "Deleting..." : "Delete"}
+                                    </button>
+
+                                </div>
 
                             </div>
 
-                        </div>
+                        ))
 
-                    ))
+                    )}
 
-                )}
+                </div>
 
             </div>
 
-        </div>
+        );
 
-    );
+    }
 
-}
-
-export default Tasks;
+    export default Tasks;

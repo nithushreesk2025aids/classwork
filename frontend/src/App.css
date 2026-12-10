@@ -145,7 +145,7 @@ form p {
   max-width: 600px;
   margin: 15px auto;
   padding: 18px;
-  background-color: white;
+  background-color: rgb(152, 90, 144);
   border-radius: 8px;
   box-shadow: 0 2px 5px lightgray;
 }
@@ -169,7 +169,7 @@ form p {
 }
 
 .task-page .task button:hover {
-  background-color: #d848d8;
+  background-color: #dd8fdd;
 }
 
 /* TASK PAGE */
@@ -193,19 +193,19 @@ form p {
   max-width: 90%;
   padding: 25px;
   margin: 25px auto;
-  background-color: white;
+  background-color: rgb(186, 119, 173);
   border-radius: 10px;
   text-align: center;
-  box-shadow: 0 2px 8px lightgray;
+  box-shadow: 0 2px 8px rgb(231, 152, 192);
 }
 
 .task-page .task-form input {
   width: 100%;
   padding: 12px;
   margin: 10px 0;
-  border: 1px solid #ccc;
+  border: 1px solid #f3acd3;
   border-radius: 5px;
-  background-color: white;
+  background-color: rgb(244, 143, 217);
   box-sizing: border-box;
 }
 
@@ -213,7 +213,7 @@ form p {
   width: 100%;
   padding: 12px;
   margin-top: 10px;
-  background-color: #6c63ff;
+  background-color: #8e467d;
   color: white;
   border: none;
   border-radius: 5px;
@@ -246,7 +246,7 @@ form p {
 }
 
 .task-card p {
-  color: gray;
+  color: rgb(94, 41, 41);
   font-size: 18px;
 }
 
