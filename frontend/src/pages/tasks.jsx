@@ -1,11 +1,8 @@
 
     import { useState, useEffect } from "react";
     import API from "../components/api";
-
     function Tasks() {
-
         const [tasks, setTasks] = useState([]);
-
         const [formData, setFormData] = useState({
             title: "",
             description: ""
@@ -14,16 +11,12 @@
         const [editId, setEditId] = useState(null);
         const [error, setError] = useState("");
         const [deletingId, setDeletingId] = useState(null);
-
         const token = localStorage.getItem("token");
-
         const config = {
             headers: {
                 Authorization: `Bearer ${token}`
             }
         };
-
-        // GET TASKS
         const getTasks = async () => {
             try {
                 const response = await API.get(
@@ -42,16 +35,12 @@
         useEffect(() => {
             getTasks();
         }, []);
-
-        // HANDLE INPUT
         const handleChange = (e) => {
             setFormData({
                 ...formData,
                 [e.target.name]: e.target.value
             });
         };
-
-        // CREATE / UPDATE TASK
         const handleSubmit = async (e) => {
             e.preventDefault();
 
@@ -90,8 +79,6 @@
                 setError("Unable to save task");
             }
         };
-
-        // EDIT TASK
         const handleEdit = (task) => {
 
             setEditId(task._id);
@@ -102,8 +89,6 @@
             });
 
         };
-
-        // UPDATE STATUS
         const handleComplete = async (task) => {
 
             try {
@@ -126,8 +111,6 @@
             }
 
         };
-
-        // DELETE TASK
         const handleDelete = async (taskId) => {
 
             if (deletingId !== null) return;
@@ -149,11 +132,8 @@
             } finally {
                 setDeletingId(null);
             }
-
         };
-
         return (
-
             <div className="task-page">
 
                 <h2>My Tasks</h2>
@@ -161,7 +141,6 @@
                 {error && <p className="task-error">{error}</p>}
 
                 <form className="task-form" onSubmit={handleSubmit}>
-
                     <input
                         type="text"
                         name="title"
@@ -170,7 +149,6 @@
                         onChange={handleChange}
                         required
                     />
-
                     <input
                         type="text"
                         name="description"
@@ -262,5 +240,4 @@
         );
 
     }
-
     export default Tasks;
